@@ -1,0 +1,40 @@
+name: Update Outage Schedules
+
+on:
+  schedule:
+    - cron: '*/10 * * * *' # кожні 10 хвилин
+  workflow_dispatch:       # кнопка ручного запуску
+
+permissions:
+  contents: write          # дозволяє комітити оновлений JSON у цей репо
+
+concurrency:
+  group: update-schedules
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch and validate schedules
+        run: python scripts/fetch_schedules.py
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet && [ -z "$(git status --porcelain data/)" ]; then
+            echo "No schedule changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "Update schedules"
+          git push
