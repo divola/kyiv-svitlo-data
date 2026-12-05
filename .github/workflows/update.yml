@@ -1,9 +1,7 @@
 name: Update Outage Schedules
 
 on:
-  schedule:
-    - cron: '*/10 * * * *' # кожні 10 хвилин
-  workflow_dispatch:       # кнопка ручного запуску
+  workflow_dispatch:       # запуск через cron-job.org або вручну
 
 permissions:
   contents: write          # дозволяє комітити оновлений JSON у цей репо
