@@ -1,5 +1,5 @@
 {
-  "versionCode": 6,
+  "versionCode": 5,
   "versionName": "1.2.0",
   "changelog": [
     "Чесний таймер наприкінці доби, якщо графіка на завтра ще немає",
