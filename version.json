@@ -10,5 +10,5 @@
     "Автоматичне зникнення вчорашніх банерів після 00:00 і миттєве оновлення даних при зміні черги чи регіону",
     "Виправлено перемикання профілів на віджеті (⇄), покращено фонову синхронізацію та плавність прокрутки",
   ],
-  "apkUrl": "https://github.com/divola/kyiv-svitlo-data/releases/download/v1.2.0/kyiv-svitlo-v1.2.0.apk",
+  "apkUrl": "https://github.com/divola/kyiv-svitlo-data/releases/download/v1.2.0/kyiv-svitlo-v1.2.0.apk"
 }
