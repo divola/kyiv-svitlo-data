@@ -1,6 +1,6 @@
 {
   "kyivRegion": {
-    "enabled": true,
+    "enabled": false,
     "message": "В області введені екстрені відключення — графіки можуть не діяти"
   }
 }
